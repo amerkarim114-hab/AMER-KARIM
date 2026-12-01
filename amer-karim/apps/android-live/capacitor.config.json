@@ -1,0 +1,12 @@
+{
+  "appId": "app.amerkarim.eng",
+  "appName": "Eng Amer Karim",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "server": {
+    "url": "https://eng-amer-karim.vercel.app",
+    "cleartext": false,
+    "errorPath": "offline.html",
+    "allowNavigation": ["eng-amer-karim.vercel.app"]
+  }
+}

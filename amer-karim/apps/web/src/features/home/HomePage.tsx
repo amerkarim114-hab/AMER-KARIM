@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ecosystem } from '../ecosystem/data';
 import { motion } from 'framer-motion';
 import { useLocale } from '../../locales';
 import { projects } from '../../content/projects';
@@ -40,8 +41,8 @@ export function HomePage() {
               <Link to={`/${locale}/ai`} className="btn btn--secondary">{t('hero.ctaLab')}</Link>
             </div>
             <dl className="hero__stats">
-              <div><dt className="mono">5</dt><dd>{t('hero.statSections')}</dd></div>
-              <div><dt className="mono">{projects.length}</dt><dd>{t('hero.statProjects')}</dd></div>
+              <div><dt className="mono">9</dt><dd>{t('hero.statSections')}</dd></div>
+              <div><dt className="mono">{ecosystem.count}</dt><dd>{t('hero.statProjects')}</dd></div>
               <div><dt className="mono">{topics.length}</dt><dd>{t('hero.statTopics')}</dd></div>
               <div><dt className="mono">{libraryItems.length}</dt><dd>{t('hero.statLibrary')}</dd></div>
             </dl>

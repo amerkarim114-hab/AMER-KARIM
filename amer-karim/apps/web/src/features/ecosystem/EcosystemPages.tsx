@@ -102,7 +102,7 @@ function ReleaseCard({ platform, title, list }: { platform: Release['platform'];
           <p><Tag tone={r.channel === 'release' ? 'ok' : 'warn'}>{r.channel}</Tag> <span className="mono">v{r.version} · {r.date}</span></p>
           <p className="muted">{r.notes}{r.channel === 'debug' ? ` ${x.debugNote}` : ''}</p>
           {r.sha256 && <p className="mono muted" style={{ wordBreak: 'break-all' }}>{x.checksum}: {r.sha256}</p>}
-          <a className="btn btn--primary" href={r.url} rel="noreferrer noopener">{title}</a>
+          <a className="btn btn--primary" href={r.url} rel="noreferrer noopener">{x.download}</a>
         </>
       ) : <p className="muted">{x.noRelease}</p>}
     </article>

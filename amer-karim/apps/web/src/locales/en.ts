@@ -30,7 +30,7 @@ export const en = {
     ctaProjects: 'See the projects',
     ctaLab: 'Enter the AI Lab',
     statSections: 'connected sections',
-    statProjects: 'projects tracked',
+    statProjects: 'projects in the ecosystem',
     statTopics: 'engineering topics',
     statLibrary: 'library entries',
   },

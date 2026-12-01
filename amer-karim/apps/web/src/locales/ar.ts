@@ -8,6 +8,7 @@ export const ar: Dictionary = {
   nav: {
     ecosystem: 'المنظومة',
     downloads: 'التحميلات',
+    journey: 'الرحلة',
     docs: 'التوثيق',
     status: 'الحالة',
     home: 'الرئيسية',

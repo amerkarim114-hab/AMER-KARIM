@@ -6,6 +6,7 @@ import { EmptyState } from '../../components/States';
 import { categories, ecosystem, filterProjects, findEco, linkLabel, releases, stats, updates, type Release } from './data';
 import { s } from './strings';
 import { useInstallPrompt, useOnline, useSwActive } from './pwa';
+import journey from '../../data/journey.json';
 import { config } from '../../services/config';
 import { checkForUpdate, enableNotifications, notifyUpdate, type UpdateResult } from './update';
 
@@ -192,6 +193,25 @@ export function UpdatesPage() {
           </article>
         ))}
       </div>
+    </div></div>
+  );
+}
+
+export function JourneyPage() {
+  const { locale, x } = useStrings();
+  return (
+    <div className="page"><div className="container">
+      <Head title={x.journey} intro={x.journeyIntro} />
+      <ol className="list" style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 'var(--space-6)' }}>
+        {journey.photos.map((p, i) => (
+          <li key={p.file}>
+            <figure className="card" style={{ margin: 0 }}>
+              <img src={p.file} alt={p.alt[locale]} loading={i === 0 ? 'eager' : 'lazy'} style={{ display: 'block', width: '100%', maxWidth: 640, height: 'auto', margin: '0 auto', borderRadius: 'var(--radius-md)' }} />
+              <figcaption className="mono muted" style={{ textAlign: 'center', marginTop: 'var(--space-3)' }}>{i + 1}. {p.stage[locale]}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ol>
     </div></div>
   );
 }

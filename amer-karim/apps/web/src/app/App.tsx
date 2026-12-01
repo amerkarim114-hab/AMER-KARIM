@@ -10,7 +10,7 @@ import { ProjectDetailPage, ProjectsPage } from '../features/projects/ProjectsPa
 import { ExperiencesPage } from '../features/experiences/ExperiencesPage';
 import { LibraryPage } from '../features/library/LibraryPage';
 import { ContactPage } from '../features/contact/ContactPage';
-import { DashboardPage, DocsPage, DownloadsPage, EcoDetailPage, StatusPage, UpdatesPage } from '../features/ecosystem/EcosystemPages';
+import { DashboardPage, DocsPage, DownloadsPage, EcoDetailPage, JourneyPage, StatusPage, UpdatesPage } from '../features/ecosystem/EcosystemPages';
 import { useLocale } from '../locales';
 
 function LocaleShell({ children }: { children: ReactNode }) {
@@ -38,6 +38,7 @@ function LocaleRoutes() {
       <Route path="ecosystem" element={<DashboardPage />} />
       <Route path="ecosystem/:repo" element={<EcoDetailPage />} />
       <Route path="downloads" element={<DownloadsPage />} />
+      <Route path="my-journey" element={<JourneyPage />} />
       <Route path="docs" element={<DocsPage />} />
       <Route path="status" element={<StatusPage />} />
       <Route path="updates" element={<UpdatesPage />} />

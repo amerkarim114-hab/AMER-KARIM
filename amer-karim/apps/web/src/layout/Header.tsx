@@ -5,6 +5,7 @@ import { useLocale } from '../locales';
 const items = [
   { to: '/ecosystem', key: 'nav.ecosystem' },
   { to: '/downloads', key: 'nav.downloads' },
+  { to: '/my-journey', key: 'nav.journey' },
   { to: '/docs', key: 'nav.docs' },
   { to: '/status', key: 'nav.status' },
   { to: '/engineering', key: 'nav.engineering' },

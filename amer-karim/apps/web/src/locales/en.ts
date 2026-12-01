@@ -6,6 +6,7 @@ export const en = {
   nav: {
     ecosystem: 'Ecosystem',
     downloads: 'Downloads',
+    journey: 'Journey',
     docs: 'Docs',
     status: 'Status',
     home: 'Home',

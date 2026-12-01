@@ -1,0 +1,18 @@
+name: Android
+on:
+  pull_request:
+    paths: ['apps/android/**', 'apps/web/**']
+  workflow_dispatch:
+jobs:
+  debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - run: npm run build:debug -w apps/android
+      - uses: actions/upload-artifact@v4
+        with: { name: amer-karim-debug-apk, path: apps/android/android/app/build/outputs/apk/debug/app-debug.apk }

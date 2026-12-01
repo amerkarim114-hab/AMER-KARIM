@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Eng Amer Karim</string>
+    <string name="title_activity_main">Eng Amer Karim</string>
+    <string name="package_name">app.amerkarim.eng</string>
+    <string name="custom_url_scheme">app.amerkarim.eng</string>
+</resources>

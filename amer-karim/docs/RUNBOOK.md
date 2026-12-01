@@ -17,3 +17,4 @@ Android: see INSTALL.md. Windows: see INSTALL.md.
 
 ## CI
 GitHub only runs workflows from `.github/workflows` at the repo root, and pushing one needs a token with the `workflow` permission. A ready workflow is in `ci-templates/amer-karim-ci.yml.txt`. To enable it, copy it to `.github/workflows/amer-karim-ci.yml` in the repo root. Until then, run the checks locally (see above).
+The Android workflow template is `ci-templates/android.yml.txt` (move to the repo root `.github/workflows/` with `working-directory: amer-karim`, needs a token with the `workflow` permission).

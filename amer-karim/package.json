@@ -5,6 +5,7 @@
   "description": "AMER KARIM - personal digital ecosystem: engineering, AI, projects, 3D experiences and a digital library.",
   "workspaces": [
     "apps/web",
+    "apps/android",
     "apps/api",
     "packages/shared"
   ],
@@ -14,7 +15,8 @@
     "preview": "npm run preview -w apps/web",
     "typecheck": "npm run typecheck -w apps/web",
     "test": "npm run test -w apps/web",
-    "e2e": "npm run e2e -w apps/web"
+    "e2e": "npm run e2e -w apps/web",
+    "build:debug": "npm run build:debug -w apps/android"
   },
   "engines": {
     "node": ">=20"

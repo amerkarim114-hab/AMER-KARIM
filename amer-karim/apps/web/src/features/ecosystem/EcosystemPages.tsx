@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLocale } from '../../locales';
 import { Tag } from '../../components/Tag';
 import { EmptyState } from '../../components/States';
-import { categories, ecosystem, filterProjects, findEco, latestRelease, linkLabel, releases, stats, updates, type Release } from './data';
+import { categories, ecosystem, filterProjects, findEco, linkLabel, releases, stats, updates, type Release } from './data';
 import { s } from './strings';
 import { useInstallPrompt, useOnline, useSwActive } from './pwa';
 import { config } from '../../services/config';
@@ -91,9 +91,9 @@ export function EcoDetailPage() {
   );
 }
 
-function ReleaseCard({ platform, title }: { platform: Release['platform']; title: string }) {
+function ReleaseCard({ platform, title, list }: { platform: Release['platform']; title: string; list: Release[] }) {
   const { x } = useStrings();
-  const r = latestRelease(platform);
+  const r = list.filter((i) => i.platform === platform).sort((a, b) => b.date.localeCompare(a.date))[0];
   return (
     <article className="card">
       <h3>{title}</h3>
@@ -112,6 +112,11 @@ function ReleaseCard({ platform, title }: { platform: Release['platform']; title
 export function DownloadsPage() {
   const { x } = useStrings();
   const { canInstall, installed, install } = useInstallPrompt();
+  // Release list: bundled snapshot first, then the live releases.json next to the app (so a new release needs no rebuild).
+  const [list, setList] = useState<Release[]>(releases.releases);
+  useEffect(() => {
+    fetch('./releases.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.releases) setList(d.releases); }).catch(() => undefined);
+  }, []);
   return (
     <div className="page"><div className="container">
       <Head title={x.downloads} intro={x.dlIntro} />
@@ -122,10 +127,10 @@ export function DownloadsPage() {
             ? <button type="button" className="btn btn--primary" onClick={install}>{x.install}</button>
             : <p className="muted">{x.installHint}</p>}
         </article>
-        <ReleaseCard platform="android" title={x.android} />
-        <ReleaseCard platform="windows" title={x.windows} />
+        <ReleaseCard platform="android" title={x.android} list={list} />
+        <ReleaseCard platform="windows" title={x.windows} list={list} />
       </div>
-      <p className="mono muted">{releases.releases.length} release(s) listed.</p>
+      <p className="mono muted">{list.length} release(s) listed.</p>
     </div></div>
   );
 }

@@ -1,0 +1,122 @@
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: var(--step-0);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.btn--primary { background: var(--orange-500); color: #0b1424; }
+.btn--primary:hover:not([disabled]) { background: var(--orange-300); }
+.btn--secondary { background: transparent; border-color: var(--line-strong); color: var(--silver-100); }
+.btn--secondary:hover:not([disabled]) { border-color: var(--orange-500); color: var(--white); }
+.btn--ghost { background: transparent; color: var(--silver-300); padding-inline: var(--space-2); }
+.btn--ghost:hover { color: var(--white); }
+.btn--sm { padding: 7px 12px; font-size: var(--step--1); }
+
+/* ---------- surfaces ---------- */
+.card {
+  background: var(--navy-700);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+.card--hover:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: rgba(240, 138, 36, 0.08);
+  color: var(--orange-300);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.tag--neutral { background: transparent; color: var(--silver-300); }
+.tag--ok { background: rgba(63, 178, 127, 0.12); color: var(--ok); border-color: rgba(63, 178, 127, 0.3); }
+.tag--warn { background: rgba(224, 168, 58, 0.12); color: var(--warn); border-color: rgba(224, 168, 58, 0.3); }
+
+/* ---------- section headers ---------- */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.section-head__eyebrow { font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange-300); margin-bottom: var(--space-3); }
+.section-head h2 { font-size: var(--step-4); }
+.section-head p { color: var(--silver-300); max-width: 56ch; margin-top: var(--space-3); }
+
+/* ---------- fields ---------- */
+.field { display: grid; gap: 6px; margin-bottom: var(--space-4); }
+.field__label { font-size: var(--step--1); color: var(--silver-300); }
+.field__input, .field__textarea, .field__select {
+  width: 100%;
+  background: var(--navy-800);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  color: var(--silver-100);
+  font: inherit;
+  transition: border-color 160ms ease;
+}
+.field__input:focus, .field__textarea:focus, .field__select:focus { border-color: var(--orange-500); outline: none; }
+.field__textarea { min-height: 132px; resize: vertical; }
+.field__error { color: var(--bad); font-size: var(--step--1); }
+.field__hint { color: var(--silver-500); font-size: var(--step--1); }
+
+/* ---------- states ---------- */
+.state {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--silver-300);
+  background: var(--navy-800);
+}
+.state h3 { font-size: var(--step-2); margin-bottom: var(--space-2); }
+.state p { max-width: 52ch; margin-inline: auto; }
+.state--error { border-color: rgba(226, 86, 77, 0.4); }
+.state__actions { margin-top: var(--space-4); display: flex; gap: var(--space-3); justify-content: center; flex-wrap: wrap; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--navy-700) 25%, var(--navy-600) 37%, var(--navy-700) 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes skeleton { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; gap: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-5); overflow-x: auto; }
+.tabs__tab {
+  background: none; border: none; border-bottom: 2px solid transparent;
+  padding: 10px 4px; margin-inline-end: var(--space-4);
+  color: var(--silver-300); cursor: pointer; white-space: nowrap;
+}
+.tabs__tab[aria-selected='true'] { color: var(--white); border-bottom-color: var(--orange-500); }
+
+/* ---------- misc ---------- */
+.grid { display: grid; gap: var(--space-4); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.stack { display: grid; gap: var(--space-4); }
+.row { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+.muted { color: var(--silver-300); }
+.mono { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 1023px) {
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 719px) {
+  .grid--3, .grid--2 { grid-template-columns: 1fr; }
+}

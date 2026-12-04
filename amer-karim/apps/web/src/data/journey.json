@@ -1,0 +1,8 @@
+{
+  "note": "Photos are shown in order of apparent age, oldest last. Add new entries in age order. Files live in public/journey/.",
+  "photos": [
+    { "file": "journey/01-early-childhood.jpg", "stage": { "en": "Early childhood", "ar": "الطفولة المبكرة" }, "alt": { "en": "Amer Karim as a toddler, smiling, in the water", "ar": "عامر كريم طفلًا صغيرًا يبتسم في الماء" } },
+    { "file": "journey/02-childhood.jpg", "stage": { "en": "Childhood", "ar": "الطفولة" }, "alt": { "en": "Amer Karim as a child in a green jacket", "ar": "عامر كريم طفلًا بجاكيت أخضر" } },
+    { "file": "journey/03-teenage-years.jpg", "stage": { "en": "Teenage years", "ar": "سنوات المراهقة" }, "alt": { "en": "Amer Karim as a teenager in a red blazer", "ar": "عامر كريم مراهقًا ببدلة حمراء" } }
+  ]
+}

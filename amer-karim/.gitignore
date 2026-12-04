@@ -1,0 +1,23 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vite/
+uploads/
+
+# build output
+**/dist/
+**/dist-single/
+apps/android/android/app/build/
+apps/android/android/.gradle/
+apps/android/android/local.properties
+apps/android/android/keystore.properties
+apps/desktop/src-tauri/target/
+*.jks
+*.keystore
+public/releases.json
